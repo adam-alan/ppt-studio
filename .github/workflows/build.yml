@@ -1,5 +1,4 @@
 name: build-installers
-
 on:
   workflow_dispatch:
   push:
@@ -38,6 +37,7 @@ jobs:
       - run: npm ci
       - run: npm run build:mac
         env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v4
         with:
